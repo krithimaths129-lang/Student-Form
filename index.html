@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Form</title>
+
+    <style>
+        body {
+            background-color: #0b4fb3;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 700px;
+            margin: 30px auto;
+            background-color: #e9e9e9;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin: auto;
+        }
+
+        .form-table td,
+        .form-table th,
+        #studentTable td,
+        #studentTable th {
+            border: 1px solid gray;
+            padding: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        .save-btn {
+            background-color: #6ef0c7;
+            border: 1px solid green;
+            width: 100%;
+            padding: 6px;
+            cursor: pointer;
+        }
+
+        #studentTable {
+            margin-top: 20px;
+            width: 80%;
+        }
+
+        .delete-btn {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>STUDENT FORM</h1>
+
+        <table class="form-table">
+            <tr>
+                <th>Name</th>
+                <td>
+                    <input type="text" id="name" placeholder="Enter Name">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Age</th>
+                <td>
+                    <input type="number" id="age" placeholder="Enter Age">
+                </td>
+            </tr>
+
+            <tr>
+                <th>Gender</th>
+                <td>
+                    <input type="radio" name="gender" value="Male" checked> Male
+                    <input type="radio" name="gender" value="Female"> Female
+                </td>
+            </tr>
+
+            <tr>
+                <th>Course</th>
+                <td>
+                    <select id="course">
+                        <option>JavaScript</option>
+                        <option>Python</option>
+                        <option>Java</option>
+                        <option>C++</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <th>E-mail</th>
+                <td>
+                    <input type="email" id="email" placeholder="Enter Email">
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <button class="save-btn" onclick="saveStudent()">Save</button>
+                </td>
+            </tr>
+        </table>
+
+        <table id="studentTable">
+            <thead>
+                <tr>
+                    <th>NAME</th>
+                    <th>AGE</th>
+                    <th>COURSE</th>
+                    <th>GENDER</th>
+                    <th>EMAIL</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Amal</td>
+                    <td>22</td>
+                    <td>PYTHON</td>
+                    <td>Male</td>
+                    <td>amal@gmail.com</td>
+                    <td>
+                        <button class="delete-btn" onclick="deleteRow(this)">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <script>
+        function saveStudent() {
+
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            let course = document.getElementById("course").value;
+            let email = document.getElementById("email").value;
+
+            let gender =
+                document.querySelector('input[name="gender"]:checked').value;
+
+            if (name === "" || age === "" || email === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            let table = document.getElementById("studentTable")
+                .getElementsByTagName("tbody")[0];
+
+            let newRow = table.insertRow();
+
+            newRow.innerHTML = `
+                <td>${name}</td>
+                <td>${age}</td>
+                <td>${course}</td>
+                <td>${gender}</td>
+                <td>${email}</td>
+                <td>
+                    <button class="delete-btn" onclick="deleteRow(this)">
+                        Delete
+                    </button>
+                </td>
+            `;
+
+            document.getElementById("name").value = "";
+            document.getElementById("age").value = "";
+            document.getElementById("email").value = "";
+        }
+
+        function deleteRow(button) {
+            button.parentElement.parentElement.remove();
+        }
+    </script>
+
+</body>
+</html>
